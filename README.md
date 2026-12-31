@@ -13,7 +13,7 @@ Open http://localhost:8000.
 
 ## Put it online for free
 
-Upload this folder to any static host: Netlify Drop, Cloudflare Pages, GitHub Pages or Vercel.
+The easiest way is GitHub Pages: **Settings > Pages > Deploy from a branch > main, / (root) > Save**. Full steps are in `SETUP-ONLINE-SAVES.md`. Any other static host works too.
 You can leave out `tools/` and `models/*.glb`. They are only used to build the assets.
 
 For accounts and online saves, follow `SETUP-ONLINE-SAVES.md`.
@@ -24,6 +24,7 @@ For accounts and online saves, follow `SETUP-ONLINE-SAVES.md`.
 | --- | --- |
 | Start-up, loading, saves, quality tiers | `js/main.js` |
 | Main menu (the driver's seat) | `js/cab.js`, images in `img/` |
+| Story scenes (going home, sleep, meals, side jobs) | `js/scenes.js` |
 | Intro film | `js/film.js` |
 | Driving, traffic, passengers, fares, events | `js/game.js` |
 | Time of day and weather | `js/weather.js` |

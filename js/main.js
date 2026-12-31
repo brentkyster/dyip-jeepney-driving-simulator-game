@@ -12,13 +12,14 @@ import {buildHub,parolGeo} from './hub.js';
 import {Cloud} from './cloud.js';
 import {paintAtlas,wrapUV,letter,star,chromeEnvs} from './livery.js';
 import {Film} from './film.js';
+import {Scenes,moodOf} from './scenes.js';
 import {setLang} from './lang.js';
 import {ROUTES,DRIVERS,PEOPLE,EXTRAS,RADIO,DAILY,STORY,SHOP} from './data.js';
 const KEY='dyip_save_v1',OLD='pasada_save_v1',V3=THREE.Vector3;
 export const newSave=()=>({v:1,at:0,money:350,driver:'berto',rating:4.0,luck:0,fuel:14,cond:92,owned:0,utang:0,day:1,story:0,items:{kape:2,vulka:1},up:{},looks:{},own:{},paint:0,trim:0,horn:'beep',shirt:0,pants:0,hat:0,acc:{},home:{},stats:{dropped:0,trips:0,routes:{},upgrades:0,boundary:0,bestNet:0},flags:{},daily:null,settings:{q:'auto',music:.55,sfx:.8,voice:.9,assist:matchMedia('(pointer:coarse)').matches?2:1,guide:1,cam:0,track:'',lang:''}});
 const TIERS=[{tier:0,view:230,shadow:0,aniso:2,pr:1.25},{tier:1,view:320,shadow:1024,aniso:4,pr:1.5},{tier:2,view:460,shadow:2048,aniso:8,pr:2}];
 class App{
-  constructor(){this.dev=Object.fromEntries(new URLSearchParams(location.search));if(this.dev.rain!=null)this.dev.rain=+this.dev.rain;this.snd=new Sound();this.cloud=new Cloud(this.dev.sb&&/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(this.dev.sb)?{url:this.dev.sb,key:'local'}:null);this.routes={};this.pc={};this.vg=new Map();this.save=this.read()||newSave();for(const k of['music','sfx','voice'])this.snd.vol[k]=this.save.settings[k];this.ui=new UI(this);setLang(this.dev.lang||this.save.settings.lang||'tl')}
+  constructor(){this.dev=Object.fromEntries(new URLSearchParams(location.search));if(this.dev.rain!=null)this.dev.rain=+this.dev.rain;this.snd=new Sound();this.cloud=new Cloud(this.dev.sb&&/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(this.dev.sb)?{url:this.dev.sb,key:'local'}:null);this.routes={};this.pc={};this.vg=new Map();this.save=this.read()||newSave();this.mode='hub';for(const k of['music','sfx','voice'])this.snd.vol[k]=this.save.settings[k];this.ui=new UI(this);setLang(this.dev.lang||this.save.settings.lang||'tl')}
   read(){try{const s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD));return this.fix(s)}catch{return null}}
   fix(s){if(!s||s.v!==1)return null;const n=newSave();const o={...n,...s};for(const k of['settings','stats','items'])o[k]={...n[k],...s[k]};for(const k of['up','looks','own','acc','home','flags'])o[k]=s[k]||{};if(!DRIVERS[o.driver])o.driver='berto';return o}
   persist(){this.save.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(this.save))}catch{}this.cloud.queue(()=>this.save)}
@@ -35,7 +36,7 @@ class App{
     this.props={};for(const o of[...G.props.children])this.props[o.name]=flatGeo(o);this.veh={};for(const o of[...G.traffic.children])this.veh[o.name]=flatGeo(o);this.jeepSrc=G.jeepney.children[0]||G.jeepney;this.veh.jeepney=flatGeo(G.jeeplo.children[0]||G.jeeplo);this.jeepSrc.traverse(o=>{if(o.isMesh&&o.material.name==='paint')o.geometry=wrapUV(o.geometry)});
     {const S=loadStreet(sj);for(const k in S)(S[k].attributes.aW||k==='trikepark'?this.veh:this.props)[k]=S[k]}this.props.parol=parolGeo();['#7a221e','#2d4a6e','#17181b'].forEach((c,i)=>this.props['p_moto'+i]=tint(this.veh.motopark,c,'#444'));[['#2f5d46','#b59a4c'],['#7c2a24','#c9c2b0'],['#2f4a72','#c9c2b0']].forEach(([a,b],i)=>this.props['p_trike'+i]=tint(this.veh.trikepark,a,b));this.props.p_trike=this.props.p_trike0;['#8f9499','#c9c8c2','#2f3338','#6b2320'].forEach((c,i)=>this.props['p_car'+i]=tint(this.veh[['sedan','hatch','fb','suv'][i]],c,c));
     const acc={};G.person.traverse(o=>{if(/^(hair_bun|hat_|acc_)/.test(o.name)&&o.parent&&!acc[o.name]){const q=o.clone(true);q.position.set(0,0,0);const f=flatGeo(wrap(q));f.userData.names=names(q);acc[o.name]=f}});this.people=new People(pj,acc,this.q);
-    this.garage();this.portraits();
+    this.garage();this.portraits();this.scn=new Scenes(this);
     this.bind();const title=!this.dev.play&&(this.dev.fix==null||this.dev.title!=null)&&!/access_token/.test(location.hash);this.ui.hub();if(title)this.ui.title();this.check();this.last=performance.now();this.fps=60;r.setAnimationLoop(t=>this.frame(t));this.restore();
     if(this.dev.play)this.play(this.dev.play,this.dev.shift||'umaga');
   }
@@ -74,7 +75,7 @@ class App{
   async voices(){if(this.vj)return;this.vj=1;try{this.snd.voices(await fetch('audio/voices.json').then(r=>r.json()))}catch{}}
   async playIntro(replay){if(this.busy)return;this.busy=1;this.ui.loading({city:'',sign:'Dyip'});await this.snd.start();this.voices();this.snd.music('');await new Promise(r=>setTimeout(r,60));try{const f=new Film(this,replay);await f.start();this.film=f;this.mode='film'}catch(e){console.error(e);this.film=null;this.introDone(replay)}this.busy=0}
   introDone(replay){this.film?.stop();this.save.flags.intro=1;this.persist();this.composer=null;this.hubC=0;this.mode='hub';this.refit();if(replay||this.save.flags.tut){this.ui.hub();this.bgm()}else{this.ui.hub();this.ui.pickDriver();this.bgm()}}
-  finish(){const g=this.game;if(!g)return;const s=g.summary();this.check();this.persist();this.ui.summary(s,()=>{g.dispose();this.game=null;this.composer=null;this.hubC=0;this.mode='hub';this.refit();this.ui.hub();this.bgm()})}
+  finish(){const g=this.game;if(!g)return;const s=g.summary();this.check();this.persist();this.ui.summary(s,async()=>{const o={mood:moodOf(s),net:s.net,hold:s.D.log.some(([t])=>/Holdap/.test(t)),hour:g.hour,wx:{c:g.wx.c,r:g.wx.r,f:g.wx.f*.3}};this.snd.stopEng?.();await this.scn.play('home',o);g.dispose();this.game=null;this.composer=null;this.hubC=0;this.mode='hub';this.refit();this.ui.hub();this.bgm()})}
   nextTrack(){const T=RADIO.map(t=>t[0]);this.tune(T[(T.indexOf(this.save.settings.track)+1)%T.length])}
   // one background music setting for the whole game; '' is off. The game is silent until the player tunes in
   tune(id){const s=this.save.settings;if(id!==s.track||!s.tuned&&id){s.track=id;s.tuned=1;this.bgm();this.persist()}this.ui.tuned(id)}
@@ -100,6 +101,7 @@ class App{
       if((this.ct=(this.ct||0)+dt)>1){this.ct=0;this.check();if((this.sv=(this.sv||0)+1)>45){this.sv=0;this.persist()}
         // adaptive resolution keeps phones smooth
         if(!g.paused&&!this.dev.fix){if(this.fps<33&&this.scale>.55){this.scale-=.1;this.resize()}else if(this.fps>57&&this.scale<1){this.scale=Math.min(1,this.scale+.05);this.resize()}}}}
+    else if(this.mode==='scene'&&this.scn.on){this.scn.update(dt);if(this.scn.on)this.renderer.render(this.scn.on.s,this.camera)}
     else if(this.mode==='film'&&this.film){this.film.update(dt);if(this.film){if(this.bl)this.bl.strength=this.film.g.nightOn?.34:.14;this.composer?this.composer.render(dt):this.renderer.render(this.film.g.scene,this.camera)}}
     else if(this.hubS){this.ha=(this.ha||0)+dt*.12;const c=this.camera,asp=c.aspect,f=this.ui.focus,wide=asp>1.05;const a=f==='title'?-.5+Math.sin(this.ha*1.6)*.3:f==='damit'?.5+Math.sin(this.ha*2)*.12:-.62+Math.sin(this.ha)*.42+Math.PI*0,tx=f==='damit'?-2.1:0,tz=f==='damit'?-2.5:0,D=f==='damit'?(wide?4.2:4.6):(wide?9.4:12.5);const x=tx-Math.sin(a)*D,z=tz-Math.cos(a)*D;
       // the jeep faces -Z; orbit in front of it with the painted shops behind => rotate the set
