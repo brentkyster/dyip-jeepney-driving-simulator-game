@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dyip Jeepney Simulator</title>
+<meta name="claude:search" content="Free 3D jeepney driving game on six real Philippine routes: UP Ikot, Cubao to Quiapo, Baclaran to Divisoria, Cebu 04L, Baguio Mines View and Davao Matina to Agdao. Pick up passengers, give exact sukli, meet good, bad and lucky events, finish missions, and buy jeep upgrades, clothes and things for the house. Works on phone, tablet and laptop.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12110f">
+<meta name="description" content="Drive a jeepney on real Philippine routes. Free, in the browser.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="3D view of the jeepney and the road"></canvas>
+<div id="fx"><i></i></div>
+<div id="ui"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="load" class="load"><div class="load-in"><h1 class="logo">Dyip</h1><p class="sub">Jeepney Driver Simulator</p><div class="road"><i id="loadbar"></i></div><p class="tip" id="loadmsg">Pinapainit ang makina...</p></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+<noscript>This game needs JavaScript.</noscript>
+</body>
+</html>

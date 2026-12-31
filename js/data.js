@@ -1,0 +1,208 @@
+// ---------------------------------------------------------------- Game content: routes, people, events, missions, shop
+export const ROUTES = {
+  up:       { name:'UP Ikot', sign:'IKOT', sub:'UP CAMPUS', city:'Quezon City', level:'Easy', trees:'tree', green:1, demand:1.0, tone:'#1f7a3d',
+              ends:['Vinzons Hall','Vinzons Hall'], blurb:'The famous campus loop. Wide acacia shade, students everywhere, no highway. The best first route.',
+              crowd:{student:6,prof:2,athlete:2,vendor:1,tourist:1,lovers:1,chismosa:1} },
+  cubao:    { name:'Cubao – Quiapo', sign:'QUIAPO', sub:'CUBAO · E.ROD · ESPAÑA', back:'CUBAO', city:'Quezon City – Manila', level:'Medium', trees:'tree', demand:1.25, tone:'#c8102e',
+              ends:['Cubao','Quiapo Church'], blurb:'Aurora Blvd, E. Rodriguez, España, Quezon Blvd. España floods when it rains, and Balete Drive has a passenger who never pays.',
+              flood:'España', ghost:'Balete', landmark:'church', crowd:{student:3,nurse:2,callcenter:3,vendor:2,lola:2,worker:2,suki123:1,tulog:2,chismosa:1,buntis:1,madre:1,kpop:1,gym:1} },
+  baclaran: { name:'Baclaran – Divisoria', sign:'DIVISORIA', sub:'BACLARAN · MABINI · LAWTON', back:'BACLARAN', city:'Pasay – Manila', level:'Hard', trees:'palm', demand:1.4, tone:'#0a5bb5',
+              ends:['Baclaran','Divisoria'], blurb:'The market run: shoppers with sacks, tight Harrison and Mabini streets, enforcers on every corner. High risk, high fare.',
+              crowd:{vendor:4,lola:2,chismosa:2,worker:2,tourist:2,suki123:2,nurse:1,lovers:1,tulog:1,madre:1,bigbill:1,reyna:1} },
+  cebu:     { name:'Cebu 04L', sign:'04L LAHUG', sub:'JY · AYALA · SM', city:'Cebu City', level:'Medium', trees:'palm', demand:1.15, tone:'#e07b00',
+              ends:['JY Square, Lahug','JY Square, Lahug'], blurb:'Lahug down Gorordo to Ayala and SM City, then home by IT Park. Rolling hills and night-shift call center crowds.',
+              crowd:{callcenter:4,student:3,tourist:2,nurse:2,lola:1,gym:1,lovers:1,vendor:1,bigbill:1,kpop:1,tulog:1} },
+  baguio:   { name:'Baguio Plaza – Mines View', sign:'MINES VIEW', sub:'PLAZA · LEONARD WOOD', back:'PLAZA', city:'Baguio City', level:'Hard', trees:'pine', green:1, demand:1.0, tone:'#5b2d8e',
+              ends:['Baguio Plaza','Mines View Park'], blurb:'Up Session Road, then Leonard Wood past Teachers Camp and the Botanical Garden, Wright Park and Gibraltar. Real mountain grades: watch your brakes and your engine heat.', landmark:'cathedral', cool:1,
+              crowd:{tourist:4,student:3,lola:2,vendor:2,lovers:2,madre:1,athlete:1,chismosa:1,bigbill:1} },
+  davao:    { name:'Matina Aplaya – Agdao', sign:'AGDAO', sub:'MATINA · BANKEROHAN · CLAVERIA', back:'MATINA APLAYA', city:'Davao City', level:'Medium', trees:'palm', demand:1.1, tone:'#00857a',
+              ends:['Matina Aplaya','Agdao Market'], blurb:'Up MacArthur Highway from Matina, over the Davao River at Bankerohan, past San Pedro Cathedral and through Claveria to Agdao.',
+              crowd:{worker:3,student:3,vendor:3,nurse:1,athlete:1,lola:1,callcenter:1,tulog:1,suki123:1,bigbill:1,gym:1} },
+};
+export const SHIFTS = {
+  umaga: { name:'Umaga', time:'6:00 AM – 12:00 NN', start:6.4,  desc:'Rush hour crowd, cool engine, sleepy riders.', demand:1.25, holdap:0 },
+  hapon: { name:'Hapon', time:'12:00 NN – 6:00 PM', start:12, desc:'Hot. Radiators boil, afternoon rain floods the road.', demand:1.0, holdap:.4 },
+  gabi:  { name:'Gabi',  time:'6:30 PM – 12:00 MN', start:18.5, desc:'City lights, +20% tips, and more trouble.', demand:1.1, holdap:1.6, tip:1.2 },
+  hating:{ name:'Hatinggabi', time:'12:00 MN – 6:00 AM', start:24, desc:'Empty streets and few riders, but they tip 35% more. Watch for holdap. The sun comes up before you finish.', demand:1.0, holdap:2, tip:1.35 },
+};
+// ---------------------------------------------------------------- playable drivers
+export const DRIVERS = {
+  berto: { name:'Mang Berto', age:58, trait:'Beterano', bio:'Thirty years on the road and never missed a boundary. Passengers trust him, so they wait longer before complaining.', perk:'Passengers are 35% more patient', patience:1.35, voice:'o', spec:{skin:'#8a5a3a',hairc:'#8c8c8c',hair:'hair_short',scale:.98} },
+  nena:  { name:'Aling Nena', age:46, trait:'Matapang', bio:'Raised four kids on this jeep. Nobody rides for free when she is looking at the mirror.', perk:'Catches 1-2-3 riders, calms fights', catch123:1, patience:1, voice:'f', spec:{skin:'#a06a45',hair:'hair_bun',scale:.94} },
+  jun:   { name:'Jun-Jun', age:24, trait:'Barumbado', bio:'Built his sound system before he fixed his brakes. Heart of gold, foot of lead.', perk:'+12% speed, bigger tips for fast trips', speed:1.12, fastTip:1.6, patience:.85, voice:'m', spec:{skin:'#7a4a2c',hair:'hair_short',scale:1.02} },
+  ely:   { name:'Tatay Ely', age:63, trait:'Palakaibigan', bio:'Knows every regular by name and every tindera by utang. Good things find him.', perk:'More lucky events and tips', luck:1.6, patience:1.1, voice:'o', spec:{skin:'#94603c',hairc:'#c9c9c9',hair:'hair_short',scale:.96} },
+};
+// ---------------------------------------------------------------- passengers. pay: how they behave with the fare
+const S='#8a5a3a',S2='#a5714a',S3='#c48a60',S4='#e3b48f';
+export const PEOPLE = {
+  student:   { name:'Estudyante',     disc:1, patience:1,   tip:.05, voice:'f', bills:[20,20,50], vibe:'Always late, always with exact dreams and not exact change.', says:['Manong, estudyante po, discount!','May quiz po ako, pabilis naman po.','Kasya pa po ba?'], spec:{skin:S2,shirt:'#f4f4f4',pants:'#1c2b57',hair:'hair_short',acc:['acc_bag']} },
+  lola:      { name:'Lola Senior',    disc:1, patience:1.4, tip:.15, voice:'o', bills:[20,50],    vibe:'Slow to climb in, first to bless you. Hates sudden braking.', says:['Senior ako, iho.','May rayuma ako, iho.','Kaawaan ka ng Diyos.'], bump:2, slow:1, spec:{skin:S2,shirt:'#b06fae',pants:'#59406b',hair:'hair_bun',hairc:'#d8d8d8',acc:['acc_skirt'],scale:.9} },
+  callcenter:{ name:'Call Center Agent', patience:.9, tip:.15, voice:'f', bills:[100,50,20], vibe:'Awake at 3 AM, English on standby.', says:['Hello, thank you for driving!','Kuya, night shift ako, tulog muna.','Per my last para po.'], spec:{skin:S3,shirt:'#38507a',pants:'#22242c',hair:'hair_long',acc:['acc_shades']} },
+  nurse:     { name:'Nurse',          patience:1, tip:.2,  voice:'f', bills:[20,50,100], vibe:'Just off a 16-hour duty. Kind but out of energy.', says:['Kagagaling ko lang sa duty.','Sa ospital po.','Ingat po kayo lagi.'], spec:{skin:S3,shirt:'#ffffff',pants:'#ffffff',hair:'hat_nurse',acc:['acc_mask']} },
+  worker:    { name:'Construction Worker', patience:1.2, tip:.1, voice:'m', bills:[20,20,50], vibe:'Sando, helmet, stories. Will help you change a tire.', says:['Boss, isa lang.','Init ngayon ah!','Kung ma-flat, tulungan kita.'], helps:1, spec:{skin:'#6e4426',shirt:'#f07a13',pants:'#4c4438',hair:'hat_hard'} },
+  vendor:    { name:'Tindera',        patience:1.1, tip:.1, voice:'f', bills:[20,50], vibe:'Her basket needs its own seat. Sometimes pays in mangoes.', says:['Pa-usog, may bayong ako.','Suki, may tinda akong mangga!','Mura lang, tawad na.'], seats:1, gift:1, spec:{skin:S,shirt:'#e2b714',pants:'#7a2230',hair:'hat_straw',acc:['acc_basket','acc_skirt']} },
+  chismosa:  { name:'Marites',        patience:.9, tip:.05, voice:'f', bills:[20,50,100], vibe:'Knows about the accident before it happens. Free traffic report.', says:['Alam mo ba, mare...','Hindi sa chismis ha, pero...','Naku, may huli raw diyan sa kanto!'], tipoff:1, spec:{skin:S2,shirt:'#e4457c',pants:'#2f6f74',hair:'hair_bun',acc:['acc_skirt']} },
+  tulog:     { name:'Antok na Antok', patience:1.6, tip:0, voice:'m', bills:[20,50], vibe:'Asleep in 40 seconds. Honk near the stop or he will miss it.', says:['Zzz...','Gisingin mo ko sa kanto...','Hmm? Nasaan na tayo?'], sleeps:1, spec:{skin:S2,shirt:'#6b7785',pants:'#30363d',hair:'hair_short'} },
+  suki123:   { name:'Wantu-tri',      patience:1.2, tip:0, voice:'m', bills:[0], vibe:'1-2-3: sits by the door, stares outside, hopes you forget.', says:['...','(nakatingin sa labas)','Ha? Nagbayad na ko!'], cheat:1, spec:{skin:S,shirt:'#1f1f24',pants:'#3f4a5a',hair:'hat_cap',hatc:'#7a1420'} },
+  tourist:   { name:'Foreign Tourist',patience:1.3, tip:1.4, voice:'m', bills:[100,500], vibe:'Films everything, calls it a "jeep-nee", tips like a balikbayan.', says:['Is this the jeep to... Kwee-a-po?','This is AWESOME!','Keep the change, my friend!'], spec:{skin:S4,shirt:'#ff7043',pants:'#c9b48a',hair:'hat_straw',hairc:'#b98b4a',acc:['acc_shades','acc_bag'],scale:1.08} },
+  lovers:    { name:'Magjowa',        patience:1.4, tip:.05, voice:'f', bills:[50,100], vibe:'Two people, one seat, zero awareness of the rest of us.', says:['Dalawa po, magkatabi.','Babe, sandal ka lang.','LQ kami ngayon.'], pair:1, spec:{skin:S3,shirt:'#e23b3b',pants:'#ffffff',hair:'hair_long'} },
+  prof:      { name:'Propesora',      patience:.8, tip:.3, voice:'f', bills:[50,100], vibe:'Will correct your sukli and your grammar.', says:['Exact change should be the norm.','You are three minutes late.','Magaling. Uno ka sa akin.'], strict:1, spec:{skin:S3,shirt:'#5b3b2a',pants:'#2a2320',hair:'hair_bun',hairc:'#5a5a5a',acc:['acc_shades','acc_skirt']} },
+  athlete:   { name:'Varsity Player', patience:1, tip:.1, voice:'m', bills:[20,50], vibe:'Six foot two in a four foot space. Knees everywhere.', says:['Kuya, championship namin!','Ang baba ng bubong!','Bayad ko pati sa teammate ko.'], spec:{skin:S,shirt:'#7b1113',pants:'#f3b61f',hair:'hair_short',scale:1.14} },
+  buntis:    { name:'Buntis',         patience:1, tip:.3, voice:'f', bills:[20,50], vibe:'Eight and a half months. Avoid every pothole.', says:['Malapit na akong manganak...','Sipa nang sipa si baby.','Salamat sa upuan.'], bump:3, slow:1, spec:{skin:S2,shirt:'#7ec8c0',pants:'#35606b',hair:'hair_long',acc:['acc_belly']} },
+  madre:     { name:'Sister Tess',    patience:1.6, tip:.1, voice:'f', bills:[20,50], vibe:'Prays the whole trip. More so when you overtake.', says:['Hail Mary... may pulang ilaw!','Pagpalain ka, anak.','Mag-seatbelt ang kaluluwa.'], luck:1, spec:{skin:S3,shirt:'#d9d9dd',pants:'#d9d9dd',hair:'hat_veil',acc:['acc_skirt','acc_chain']} },
+  kpop:      { name:'K-pop Stan',     patience:.8, tip:.3, voice:'f', bills:[50,100], vibe:'Will rate your playlist. Loudly.', says:['Kuya, aux please!','Concert mamaya, bilisan natin!','Slay yung jeep!'], music:1, spec:{skin:S3,shirt:'#b18cff',pants:'#1b1b22',hair:'hair_long',hairc:'#e05aa8'} },
+  gym:       { name:'Gym Bro',        patience:.9, tip:.1, voice:'m', bills:[20,100], vibe:'Pays with one hand while flexing the other.', says:['Leg day kaya nag-jeep ako.','Boss, may protein shake ka?','Light weight!'], spec:{skin:S,shirt:'#23262d',pants:'#4a4f58',hair:'hair_short',scale:1.07,acc:['acc_chain']} },
+  bigbill:   { name:'Isang Libo',     patience:.8, tip:.1, voice:'m', bills:[1000], vibe:'Pays ₱14 with a fresh ₱1,000 bill at 5 AM.', says:['Wala po akong barya.','Isang libo lang po to.','Pasensya na, bagong sweldo.'], spec:{skin:S3,shirt:'#dfe6ee',pants:'#262b38',hair:'hair_short',acc:['acc_shades']} },
+  reyna:     { name:'Santacruzan Queen', patience:.7, tip:.6, voice:'f', bills:[100,500], vibe:'Full gown, full makeup, full jeep.', says:['Huwag tapakan ang gown!','Kaway-kaway muna.','World peace, at para po.'], spec:{skin:S3,shirt:'#ffd34d',pants:'#ffd34d',hair:'hat_crown',acc:['acc_skirt','acc_chain']} },
+};
+export const EXTRAS = { // event-only characters
+  enforcer: { name:'Traffic Enforcer', spec:{skin:S,shirt:'#1d4fa3',pants:'#1b2a4a',hair:'hat_cap',hatc:'#1d4fa3'} },
+  holdaper: { name:'Holdaper', spec:{skin:S,shirt:'#1a1a1a',pants:'#2b2b2b',hair:'hat_cap',hatc:'#1a1a1a',acc:['acc_mask']} },
+  barker:   { name:'Barker', spec:{skin:'#6e4426',shirt:'#ffffff',pants:'#4d6b8a',hair:'hat_cap',hatc:'#d33',acc:['acc_towel']} },
+  whitelady:{ name:'White Lady', spec:{skin:'#e9eef2',shirt:'#f8fbff',pants:'#f8fbff',hair:'hair_long',hairc:'#08080a',acc:['acc_skirt']} },
+  artista:  { name:'Artista', spec:{skin:S4,shirt:'#111',pants:'#e8e0d0',hair:'hair_long',acc:['acc_shades','acc_chain']} },
+  misis:    { name:'Misis', spec:{skin:S2,shirt:'#f39c6b',pants:'#6a7f3f',hair:'hair_bun',acc:['acc_skirt']} },
+  bunso:    { name:'Bunso', spec:{skin:S2,shirt:'#ffffff',pants:'#1c2b57',hair:'hair_short',scale:.72,acc:['acc_bag']} },
+  operator: { name:'Boss Tsong (Operator)', spec:{skin:S3,shirt:'#2f8f5b',pants:'#3a3a3a',hair:'hair_short',hairc:'#444',acc:['acc_chain','acc_shades'],scale:1.02} },
+};
+// ---------------------------------------------------------------- random events
+// kind good|bad|lucky ; when(g) optional condition ; choices run(g) -> result text
+const r=(a,b)=>Math.round(a+Math.random()*(b-a)), p=x=>Math.random()<x;
+export const EVENTS = [
+ {id:'flat',kind:'bad',w:1.2,who:'worker',title:'Na-flat!',text:'PSSSSS. A nail from the construction site found your back tire. Passengers are already checking their watches.',when:g=>g.km>.8,
+  choices:[{t:'Use my vulcanizing kit',need:g=>g.save.items.vulka>0,run:g=>{g.save.items.vulka--;g.clock(6);return 'Patched in six minutes. The worker at the back claps.'}},
+   {t:'Vulcanizing shop, ₱120',run:g=>{g.pay(120,'Vulcanizing');g.clock(18);g.mood(-.5);return 'Fixed, but eighteen minutes are gone.'}},
+   {t:'Drive on it',run:g=>{g.damage(22);g.mood(-1);return 'Tagtag to the bone. The rim is not happy.'}}]},
+ {id:'kotong',kind:'bad',w:1.1,who:'enforcer',title:'"Lisensya."',text:'An enforcer waves you down for "obstruction". He taps your window and lowers his voice: "Pang-kape lang, boss, ayos na."',
+  choices:[{t:'Ask for a real ticket',run:g=>{if(p(.55)){g.rep(.1);return 'He looks at your papers, at the passengers filming him, and lets you go.'}g.pay(1000,'Ticket: obstruction');return 'He writes it: obstruction, ₱1,000 under the Metro Manila Traffic Code. Your conscience is clean, your wallet too.'}},
+   {t:'"Pang-kape", ₱200',run:g=>{g.pay(200,'Kotong');g.rep(-.12);return 'He salutes. A passenger mutters, "Kaya hindi umaasenso eh."'}},
+   {t:'Report his plate to the hotline',run:g=>{g.clock(8);if(p(.5)){g.rep(.25);g.earn(150,'Hotline reward');return 'He was already under investigation. The office thanks you with ₱150.'}return 'Line busy. He gets bored and leaves.'}}]},
+ {id:'holdap',kind:'bad',w:.7,shift:'holdap',who:'holdaper',title:'Holdap!',text:'"Walang kikilos ng masama!" A man by the door shows a knife. Everyone freezes.',when:g=>g.riders.length>=2,
+  choices:[{t:'Hand over the kita',run:g=>{const l=Math.round(Math.min(g.day.fares*.35,350));g.pay(l,'Holdap');g.rep(.05);return `He takes ₱${l} and jumps off. Nobody is hurt, and that is what counts.`}},
+   {t:'Swerve and brake hard!',run:g=>{if(p(.5)){g.rep(.35);g.earn(200,'Passengers chip in');return 'He tumbles out the back! The jeep erupts. They pass the hat for you: ₱200.'}const l=Math.round(Math.min(g.day.fares*.5,500));g.pay(l,'Holdap');g.damage(10);return `He held on. He is angrier now, and takes ₱${l}.`}},
+   {t:'Drive straight to the barangay outpost',run:g=>{g.clock(10);if(p(.6)){g.rep(.3);return 'He sees the tanods and leaps out empty-handed. Tapang mo, manong!'}g.pay(150,'Holdap');return 'He bolts early with ₱150 from the coin tray.'}}]},
+ {id:'overheat',kind:'bad',w:1,who:'worker',title:'Umuusok!',text:'Steam from the hood. The radiator is boiling and the temperature needle has given up.',when:g=>!g.rainy&&g.hour>9&&g.hour<18,
+  choices:[{t:'Stop and pour water',run:g=>{g.clock(12);return p(.5)?'A tindera brings a pail. Twelve minutes, good as new.':'Twelve minutes in the sun. Someone starts a singing contest.'}},
+   {t:'Keep going slowly',run:g=>{g.damage(18);return 'You make it, but the gasket is coughing.'}}]},
+ {id:'away',kind:'bad',w:.9,who:'chismosa',title:'Away sa upuan',text:'"Usog naman!" "Ikaw ang umusog!" Two passengers are fighting over four inches of bench.',when:g=>g.riders.length>=4,
+  choices:[{t:'"Kasya pa yan, usog-usog lang!"',run:g=>{if(g.driver.catch123||p(.6)){g.mood(.4);return 'Everybody shifts one centimeter. Miracle.'}g.mood(-.6);return 'It did not fit. It has never fit.'}},
+   {t:'Turn the music up',run:g=>{g.radio(1);g.mood(p(.6)?.5:-.4);return 'You cannot argue over a chorus. Mostly.'}}]},
+ {id:'suka',kind:'bad',w:.6,who:'student',title:'Nasusuka na...',text:'A student is turning green. "Manong... plastic po..."',when:g=>g.riders.length>=1,
+  choices:[{t:'Pull over right away',run:g=>{g.clock(4);g.mood(.3);return 'Just in time. Fresh air, white flower oil, applause.'}},
+   {t:'"Tiis lang, malapit na!"',run:g=>{if(p(.4))return 'He holds it. A hero.';g.pay(60,'Cleaning');g.mood(-1);return 'He did not hold it. ₱60 for cleaning.'}}]},
+ {id:'aso',kind:'bad',w:.8,who:'bunso',title:'May tatawid!',text:'An askal trots into the middle of the road and sits down like it owns the franchise.',
+  choices:[{t:'Brake and honk',run:g=>{g.clock(1);g.rep(.05);return 'It blinks, stretches, and leaves when it is ready.'}},{t:'Give it your pandesal',run:g=>{g.energy(-4);g.luck(.2);g.rep(.1);return 'You made a friend. Someone posts it: 12K likes.'}}]},
+ {id:'agaw',kind:'bad',w:.8,who:'barker',title:'Agaw-pasahero',text:'Another jeep cuts in and its barker is pointing at your waiting passengers: "Dito na! Maluwag!"',
+  choices:[{t:'Race to the next stop',run:g=>{if(p(.5+(g.up('engine')*.12))){g.bonusCrowd(1.7);return 'You get there first. The whole corner climbs in.'}g.damage(5);return 'He got there first. He even waved.'}},
+   {t:'Let him go',run:g=>{g.rep(.08);g.mood(.2);return '"Salamat po sa di pakikipag-karera," says Lola.'}},
+   {t:'Pay your own barker, ₱20',run:g=>{g.pay(20,'Barker');g.bonusCrowd(1.5);return '"OH, ISA NA LANG, AALIS NA!" There were ten seats left.'}}]},
+ {id:'barya',kind:'bad',w:.8,who:'bigbill',title:'Barya lang po sa umaga',text:'You are out of coins. Three people are holding ₱100 bills at you.',
+  choices:[{t:'Buy ₱20 candy for change',run:g=>{g.pay(20,'Candy');return 'You now have coins and eleven Maxx candies.'}},{t:'Round their fares down',run:g=>{g.pay(12,'Rounded fares');g.mood(.4);return 'You lose ₱12 and gain three fans.'}}]},
+ // ---- good
+ {id:'suki',kind:'good',w:1.1,who:'nurse',title:'Suki!',text:'A regular hands you a warm paper bag. "Manong, baon niyo po. Lagi niyo akong hinihintay."',
+  choices:[{t:'"Naku, salamat!"',run:g=>{g.energy(25);g.mood(.4);return 'Adobo with rice. Energy restored.'}}]},
+ {id:'dagdag',kind:'good',w:1,who:'callcenter',title:'Dagdag bayad',text:'A rider hands over her fare, hops off, and is gone before you see it is a ₱200 bill. On the back: "Laban lang po, tay."',
+  choices:[{t:'Smile the rest of the trip',run:g=>{g.earn(200,'Kind stranger');g.mood(.3);return '+₱200. Some days the road loves you back.'}}]},
+ {id:'ayuda',kind:'good',w:.6,who:'enforcer',title:'Fuel subsidy',text:'The LTFRB desk at the corner is releasing fuel subsidy cards today, and your name is actually on the list.',
+  choices:[{t:'Claim it',run:g=>{g.fuel(12);g.clock(6);return '+12 liters of diesel. You check the card twice.'}}]},
+ {id:'tulong',kind:'good',w:.8,who:'student',title:'Kulang ang pamasahe',text:'A student checks every pocket. She left her wallet at home and has an exam in ten minutes.',
+  choices:[{t:'"Libre na, mag-aral ka mabuti."',run:g=>{g.rep(.2);g.luck(.3);g.flag('libre');return 'She posts about you tonight. Your rating climbs.'}},
+   {t:'Give her ₱50 baon too',run:g=>{g.pay(50,'Baon');g.rep(.35);g.luck(.5);g.flag('libre');return 'She cries a little. So does Lola. So do you.'}},
+   {t:'"Bawal ang utang"',run:g=>{g.rep(-.2);return 'A cold silence, all the way to España.'}}]},
+ {id:'tipoff',kind:'good',w:.8,who:'chismosa',title:'Tip ni Marites',text:'"Manong, may nanghuhuli sa susunod na kanto. Naka-tago sa likod ng fishball!"',
+  choices:[{t:'Slow down, seatbelt on',run:g=>{g.immune(120);return 'Perfect stop, perfect signal. No tickets for two minutes.'}}]},
+ {id:'kapwa',kind:'good',w:.6,who:'worker',title:'Kapwa tsuper',text:'A fellow driver is stuck on the shoulder with a dead battery, waving a jumper cable.',
+  choices:[{t:'Stop and help',run:g=>{g.clock(9);g.rep(.2);g.luck(.4);return '"Utang na loob, pare." Drivers remember these things.'}},{t:'Beep and pass',run:g=>'He nods. You feel it for a kilometer.'}]},
+ {id:'kaarawan',kind:'good',w:.5,who:'lovers',title:'Birthday sa jeep',text:'Someone\'s birthday! A cake appears. The entire jeep is suddenly a choir.',when:g=>g.riders.length>=4,
+  choices:[{t:'Sing too',run:g=>{g.mood(1);g.energy(8);g.earn(r(30,80),'Birthday tips');return 'You hit the high note. Tips rain into the tray.'}}]},
+ // ---- lucky
+ {id:'wallet',kind:'lucky',w:.8,who:'bigbill',title:'Naiwang wallet',text:'Under the bench: a fat leather wallet. Inside, ₱8,000 cash, an OFW ID, and a photo of three kids.',
+  choices:[{t:'Return it',run:g=>{g.rep(.6);g.luck(.6);g.flag('honest');const x=r(400,900);g.earn(x,'Reward');return `He was already crying at the terminal. He insists: ₱${x}. The local news calls you "Tapat na Tsuper".`}},
+   {t:'Keep it',run:g=>{g.earn(2500,'Found money');g.rep(-1);g.luck(-1);return '₱2,500 in your pocket. The photo stays in your head.'}}]},
+ {id:'lotto',kind:'lucky',w:.6,who:'madre',title:'Lotto outlet',text:'Sister Tess whispers that she dreamed of your plate number. There is a lotto outlet right here.',
+  choices:[{t:'Bet ₱20',run:g=>{g.pay(20,'Lotto');const k=Math.random()*1/(g.luckv||1);if(k<.05){g.earn(5000,'LOTTO!');return 'FIVE DIGITS. ₱5,000! You scream. The jeep screams.'}if(k<.35){g.earn(200,'Lotto');return 'Three numbers! ₱200.'}return 'Not today. Sister says the dream was maybe about bingo.'}},{t:'Not today',run:()=>'A wise man. A poor man, but wise.'}]},
+ {id:'artista',kind:'lucky',w:.5,who:'artista',title:'Artista sa jeep!',text:'Big shades, big hair, smells like a mall. It IS her. Her van broke down and she is late to a taping.',
+  choices:[{t:'Drive smoothly, play it cool',run:g=>{g.earn(1000,'Artista tip');g.rep(.3);return '"Kuya, keep it." A crisp ₱1,000 and a story for your grandchildren.'}},
+   {t:'Ask for a selfie',run:g=>{g.earn(500,'Artista tip');g.bonusCrowd(1.8);return 'It goes viral. The next stops are PACKED.'}}]},
+ {id:'vlogger',kind:'lucky',w:.7,who:'kpop',title:'Vlogger!',text:'"What\'s up mga ka-byahe!" A vlogger wants to feature the jeep, and is already live to 40,000 people.',
+  choices:[{t:'Give them a show, horn solo',run:g=>{g.horn();g.bonusCrowd(2);g.earn(300,'Vlog feature');return 'Trending. ₱300 and twice the crowd ahead.'}},{t:'"Trabaho lang po"',run:g=>{g.rep(.15);return 'The comments: "Respect kay manong."'}}]},
+ {id:'whitelady',kind:'lucky',w:3,who:'whitelady',title:'Sa likod...',text:'You count the passengers in the mirror. Then you count again. The woman in white by the door has no reflection. She holds out a coin from 1953.',when:g=>g.route.ghost&&g.shift==='gabi'&&g.street.includes(g.route.ghost),
+  choices:[{t:'"Bayad na po kayo, miss."',run:g=>{g.earn(1953,'Antique coin');g.luck(1);return 'Gone. The coin is real: a collector pays ₱1,953.'}},{t:'Pray and floor it',run:g=>{g.energy(-15);g.luck(.5);return 'You do not look back. The seat is wet.'}}]},
+ {id:'pusta',kind:'lucky',w:.5,who:'worker',title:'Karera ng tsuper',text:'Drivers at the corner are betting who can guess the total of the next plate number. Pot is ₱300, entry ₱50.',
+  choices:[{t:'Join',run:g=>{g.pay(50,'Pusta');if(p(.35)){g.earn(300,'Pusta');return 'Odd! You win the ₱300 pot.'}return 'Even. It is always even.'}},{t:'"Pass muna, may tuition"',run:g=>{g.rep(.05);return 'Misis would be proud.'}}]},
+];
+// ---------------------------------------------------------------- missions
+export const DAILY = [
+ {id:'pax',t:'Punuan',d:n=>`Drop off ${n} passengers`,k:'dropped',n:[12,18,26],pay:[150,240,380]},
+ {id:'fare',t:'Quota',d:n=>`Collect ₱${n} in fares`,k:'fares',n:[200,350,550],pay:[140,240,400]},
+ {id:'sukli',t:'Tamang Sukli',d:n=>`Give ${n} correct change in a row`,k:'streakBest',n:[6,10,16],pay:[130,220,360]},
+ {id:'clean',t:'Walang Gasgas',d:n=>`Drive ${n} km without a crash`,k:'cleanBest',n:[1.5,3,5],pay:[140,260,450]},
+ {id:'perfect',t:'Eksaktong Para',d:n=>`Make ${n} perfect stops`,k:'perfect',n:[5,9,14],pay:[150,250,380]},
+ {id:'elder',t:'Paggalang',d:n=>`Bring ${n} seniors, students or PWD home`,k:'disc',n:[4,7,11],pay:[140,220,340]},
+ {id:'km',t:'Mahabang Byahe',d:n=>`Drive ${n} km in one shift`,k:'km',n:[4,7,10],pay:[130,230,380]},
+ {id:'fast',t:'Arangkada',d:n=>`Reach ${n} km/h safely`,k:'top',n:[50,60,70],pay:[100,160,260]},
+ {id:'stars',t:'Bituin ng Biyahe',d:n=>`Earn ${n} trip stars in one shift`,k:'stars',n:[2,4,6],pay:[130,240,400]},
+ {id:'beat',t:'Unahan',d:n=>`Beat a rival jeep to ${n} ${n>1?'stops':'stop'}`,k:'beat',n:[1,2,4],pay:[120,220,380]},
+ {id:'happy',t:'Limang Bituin',d:n=>`Get ${n} happy goodbyes`,k:'happy',n:[8,14,20],pay:[150,240,380]},
+];
+export const STORY = [
+ {t:'Unang Biyahe',from:'operator',d:'Boss Tsong lends you his old jeep. "Boundary first, dreams later." Drop off 5 passengers.',k:'dropped',n:5,life:1,pay:300},
+ {t:'Bayad ang Boundary',from:'operator',d:'Finish a shift with the full boundary paid.',k:'boundary',n:1,life:1,pay:400},
+ {t:'Baon ni Bunso',from:'bunso',d:'Bunso has a field trip. Finish a shift with ₱400 take-home.',k:'bestNet',n:400,life:1,pay:400},
+ {t:'Pampaganda',from:'misis',d:'"Mahal, mukha nang kalawang ang jeep." Buy any jeep upgrade.',k:'upgrades',n:1,life:1,pay:400},
+ {t:'Dagsa',from:'barker',d:'The terminal is overflowing. Drop off 60 passengers in total.',k:'dropped',n:60,life:1,pay:800},
+ {t:'Tour of Duty',from:'tourist',d:'A travel page wants to feature you. Drive three different routes.',k:'routes',n:3,life:1,pay:1000},
+ {t:'Tuition',from:'bunso',d:'Enrollment is here. Pay Bunso\'s tuition at the Bahay tab.',k:'tuition',n:1,life:1,pay:1200},
+ {t:'Kilala sa Kalsada',from:'chismosa',d:'Reach a 4.7 rating. Marites is already spreading the word.',k:'rating',n:4.7,life:1,pay:1500},
+ {t:'Sariling Jeep',from:'misis',d:'Buy the jeep from Boss Tsong. No more boundary, ever.',k:'owned',n:1,life:1,pay:3000},
+ {t:'Hari ng Kalsada',from:'operator',d:'Drop off 300 passengers in total. They paint your name on the terminal wall.',k:'dropped',n:300,life:1,pay:8000},
+];
+// ---------------------------------------------------------------- shop
+export const SHOP = {
+ upgrades:[
+  {id:'engine',n:'Makina',lv:[900,2400,5200],d:'More pull, higher top speed. Isuzu 4BA1 to 4HF1 surplus.'},
+  {id:'brakes',n:'Preno',lv:[600,1600],d:'Shorter stops. Lola approves.'},
+  {id:'tires',n:'Gulong',lv:[700,1800],d:'More grip, fewer flats, less slide in the rain.'},
+  {id:'susp',n:'Molye at Shock',lv:[800,2000],d:'Softer ride. Passengers stay happier over bumps.'},
+  {id:'seats',n:'Dagdag Upuan',lv:[1000,2600],d:'Longer benches: 12, then 14, then 16 riders.'},
+  {id:'eco',n:'Fuel Saver',lv:[650,1700],d:'Tuned injectors. 15% less diesel per level.'},
+  {id:'rad',n:'Radiator',lv:[500],d:'No more overheating.'},
+  {id:'cctv',n:'Salamin + CCTV',lv:[850],d:'Extra mirrors and a camera. Catches 1-2-3, scares holdapers.'},
+  {id:'kundoktor',n:'Kundoktor',lv:[3500],d:'Hire your nephew. He handles all the sukli for you.'},
+ ],
+ looks:[
+  {id:'horses',n:'Kabayo sa Hood',p:600,d:'Three chrome horses. +2% tips.'},
+  {id:'wings',n:'Gintong Agila',p:700,d:'A gold eagle for the grille. +2% tips.'},
+  {id:'visor',n:'Chrome Visor',p:450,d:'Shade, with style. +1% tips.'},
+  {id:'lights',n:'Fiesta Lights',p:900,d:'Glows at night. +4% tips on Gabi shift.'},
+  {id:'curtain',n:'Kurtina',p:300,d:'Keeps sun and rain out. Riders wait longer.'},
+  {id:'rack',n:'Top Load',p:750,d:'Roof rack. Tinderas stop taking two seats.'},
+  {id:'antenna',n:'Antenna + Flags',p:250,d:'For signals from other planets. +1% tips.'},
+  {id:'speakers',n:'Sound System',p:1200,d:'Two subwoofers. Music keeps riders happy 2x more.'},
+ ],
+ paint:[['Pula','#7d1519',0],['Asul','#17335c',250],['Berde','#1f4a35',250],['Dilaw','#b98624',250],['Lila','#43304f',300],['Itim','#15161a',350],['Rosas','#9c5a66',350],['Puti','#e4e0d6',300],['Chrome','#b9bdc2',1500]],
+ trim:[['Dilaw','#d9b25a',0],['Pula','#8e2420',150],['Sky','#7fa3b8',150],['Puti','#ece7db',150],['Lime','#8f9a5a',150],['Orange','#b5622c',150]],
+ horn:[['Beep','beep',0],['Ta-ra-ra-ta!','musical',500],['Bus Airhorn','air',650],['Budots Sireno','siren',900]],
+ shirt:[['Puting Sando','#f2f2f2',0],['Polo ng Tsuper','#2f6db5',150],['Jersey #8','#b98624',250],['Hawaiian','#ef6c57',300],['Barong','#eadfbe',800],['Gintong Satin','#d9a21b',1500]],
+ pants:[['Maong','#2b3f63',0],['Shorts na Itim','#22242a',120],['Khaki','#b39b6c',180],['Puting Slacks','#ececec',350]],
+ hat:[['Wala','',0],['Cap','hat_cap',120],['Salakot','hat_straw',180],['Hard Hat','hat_hard',220],['Korona','hat_crown',2500]],
+ acc:[{id:'acc_towel',n:'Good Morning Towel',p:40,d:'Tires you out 15% slower.'},{id:'acc_shades',n:'Shades',p:200,d:'Cool. Officially cool.'},{id:'acc_chain',n:'Gintong Kwintas',p:1800,d:'Heavy, shiny, 60% real. +3% tips.'},{id:'acc_mask',n:'Face Mask',p:30,d:'For the usok.'}],
+ items:[
+  {id:'kape',n:'3-in-1 Kape',p:15,d:'+30 energy, use anytime.'},{id:'energy',n:'Energy Drink',p:30,d:'+70 energy.'},{id:'vulka',n:'Vulcanizing Kit',p:90,d:'Fix one flat tire on the spot.'},
+  {id:'samp',n:'Sampaguita',p:20,d:'Hang it on the mirror. One lucky shift.'}],
+ home:[
+  {id:'fan',n:'Electric Fan',p:600,d:'Better sleep: start shifts with more energy.'},{id:'tv',n:'Smart TV',p:2200,d:'Family movie night. Happy home, more lucky events.'},{id:'ref',n:'Refrigerator',p:3000,d:'Free baon every shift.'},
+  {id:'tuition',n:'Tuition ni Bunso',p:2500,d:'The reason for everything.'},{id:'bubong',n:'Bagong Bubong',p:3800,d:'No more pails when it rains. More lucky events.'},{id:'motor',n:'Motorsiklo',p:7500,d:'Misis starts a delivery side job: +₱80 every shift.'}],
+};
+export const OWN_PRICE = 20000, BOUNDARY = 350, DIESEL = 76, TANK = 40, BUTAW = 20, TICKET = 1000, FARE_BASE = 14, FARE_KM = 2;
+// the radio dial, in order: id (audio/<id>.mp3), song, genre, frequency
+export const RADIO = [['','Radio off','Off',87.5],['rock','Kalsada ng Bakal','Rock',89.1],['punk','Bilis Pinoy','Punk',90.7],['pop','Tamis ng Umaga','Pop',92.3],['hiphop','Barya sa Bulsa','Hip-hop',93.9],['house','Ilaw sa EDSA','House',95.5],['budots','Budots sa Kanto','Budots',97.1],['manilasound','Sayaw ng Dekada','Disco',98.7],['hugot','Hugot sa Aurora','Ballad',100.3],['bossa','Kape at Ulan','Bossa nova',101.9],['tambay','Tambay Riddim','Reggae',103.5],['garahe','Gabi sa Garahe','Lo-fi',105.1],['fiesta','Pista sa Amin','Fiesta',106.7]];
+
+// ---------------------------------------------------------------- food: p price in pesos, e energy, t minutes the meal takes. Prices as in Metro Manila eateries and carts, 2025
+export const FOOD={
+  karinderya:[{n:'Tapsilog',p:85,e:55,t:9},{n:'Adobo at kanin',p:75,e:50,t:8},{n:'Sinigang at kanin',p:85,e:56,t:10,r:'Sour, hot, perfect. You sweat and feel new.'},{n:'Pares na may sabaw',p:70,e:48,t:8,r:'Extra garlic, extra chili, unlimited soup.'},{n:'Gulay at kanin',p:50,e:36,t:7},{n:'Extra rice',p:15,e:12,t:2}],
+  fast:[{n:'Chicken with rice',p:99,e:52,t:7},{n:'Burger',p:50,e:28,t:4},{n:'Sweet spaghetti',p:65,e:34,t:5},{n:'Pancit canton, solo',p:89,e:44,t:7},{n:'Halo-halo',p:85,e:32,t:5,r:'Brain freeze on the first spoon. Worth it.'},{n:'Iced tea',p:35,e:10,t:1}],
+  fishball:[{n:'Fishball, 10 pcs',p:20,e:14,t:3,r:'Sweet sauce, a little spicy. Classic.'},{n:'Kwek-kwek, 3 pcs',p:20,e:18,t:3},{n:'Kikiam, 3 pcs',p:15,e:12,t:2},{n:'Sago at gulaman',p:15,e:10,t:1}],
+  ihaw:[{n:'Isaw, 3 sticks',p:30,e:18,t:4,r:'Smoky, dipped in vinegar. One more stick next time.'},{n:'Pork barbecue',p:30,e:20,t:4},{n:'Hotdog on stick',p:20,e:12,t:2},{n:'Betamax, 2 sticks',p:15,e:12,t:3}],
+  buko:[{n:'Buko juice',p:25,e:16,t:1,r:'Cold and sweet. The heat backs off.'},{n:'Whole buko',p:50,e:26,t:4},{n:'Turon',p:20,e:15,t:2},{n:'Banana cue',p:20,e:16,t:2}],
+};

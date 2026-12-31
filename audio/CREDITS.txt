@@ -1,0 +1,49 @@
+Sound effects: Freesound recordings, all released under CC0 (public domain), via the FSD50K dataset.
+
+Fire Truck - Idle  -  Filmscore  -  https://freesound.org/s/268526/
+Bus engine looped  -  yurkobb  -  https://freesound.org/s/181900/
+bus_engine_start_outside.wav  -  13FPanska_Sychra_Petr  -  https://freesound.org/s/379382/
+WaHi Airbrakes blast.mp3  -  chripei  -  https://freesound.org/s/393663/
+Footstep_Metal_1.wav  -  GiocoSound  -  https://freesound.org/s/421134/
+Natural Metal Coin Sound 1.wav  -  shnur_  -  https://freesound.org/s/400115/
+Natural Metal Coin Sound 3.wav  -  shnur_  -  https://freesound.org/s/400113/
+Coin on coins_01.wav  -  Adam_N  -  https://freesound.org/s/349277/
+Cash Register Purchase  -  Zott820  -  https://freesound.org/s/209578/
+Car Crash_EXT.wav  -  PauliusI  -  https://freesound.org/s/346299/
+Collision  -  qubodup  -  https://freesound.org/s/332058/
+car park skiding corner.wav  -  martian  -  https://freesound.org/s/178889/
+Honk.flac  -  qubodup  -  https://freesound.org/s/185479/
+FlexHorn_Shave&Haircut.wav  -  FiddlingAround121  -  https://freesound.org/s/424603/
+2013 Dodge Charger Car Horn .wav  -  jmpeeples  -  https://freesound.org/s/331542/
+2000 Nissan Maxima Car Horn.wav  -  jmpeeples  -  https://freesound.org/s/331540/
+Car_horn_mid.wav  -  Adam_N  -  https://freesound.org/s/164626/
+car-horn.wav  -  krissyeliot  -  https://freesound.org/s/125520/
+auto horn honk close nice go offmic Gaza 2016.wav  -  kyles  -  https://freesound.org/s/406164/
+motorcycle real pass by fast Saravena, Colombia 2016.flac  -  kyles  -  https://freesound.org/s/405019/
+PassingMotorCycle03.wav  -  Pingel  -  https://freesound.org/s/3188/
+PassingDieselCar.wav  -  Pingel  -  https://freesound.org/s/3184/
+Car by slow HOnda Civic DonFX.wav  -  Donmann  -  https://freesound.org/s/237336/
+peal of thunder close  -  bastipictures  -  https://freesound.org/s/243778/
+Thunder big (wav)  -  s-light  -  https://freesound.org/s/427417/
+Rooster crow  -  jsbarrett  -  https://freesound.org/s/200339/
+Dog Bark.wav  -  TOC1  -  https://freesound.org/s/364662/
+Churchbell 1  -  derjuli  -  https://freesound.org/s/426217/
+Crowd Cheer  -  FoolBoyMedia  -  https://freesound.org/s/397434/
+traffic.mp3  -  zendry423  -  https://freesound.org/s/162443/
+Bugs at night Kauai.wav  -  tec studios  -  https://freesound.org/s/222640/
+Rain.wav  -  glitterglass  -  https://freesound.org/s/420469/
+rain - gutter - direct.wav  -  Anthousai  -  https://freesound.org/s/398737/
+Flat Button Clicks  -  Phil25  -  https://freesound.org/s/202909/
+Thud_metallic_1.wav  -  Adam_N  -  https://freesound.org/s/164220/
+car door outside.wav  -  NicoTech  -  https://freesound.org/s/404300/
+truck-idle.aif  -  alienistcog  -  https://freesound.org/s/125169/
+Column Gear Select Down (mono).wav  -  E-Audio  -  https://freesound.org/s/118242/
+Food in a frying pan  -  derjuli  -  https://freesound.org/s/417995/
+Eating Apple.mp3  -  150112  -  https://freesound.org/s/400926/
+WindWhistleReverb.wav  -  ciaranm758  -  https://freesound.org/s/422864/
+people talking at street market  -  andrebola  -  https://freesound.org/s/346960/
+#5 Metal Tap.wav  -  LittleLuigi  -  https://freesound.org/s/364785/
+tire_thump.wav  -  ChemiCatz  -  https://freesound.org/s/267921/
+Sizzling meat 2.wav  -  Qwirkie  -  https://freesound.org/s/341937/
+Putting coins in wallet.wav  -  contadordehistoriascast  -  https://freesound.org/s/407143/
+car door close.wav  -  ninebilly  -  https://freesound.org/s/173009/
