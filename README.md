@@ -87,3 +87,7 @@ Change `DIESEL` and the fare rule there when prices move.
 - Tagalog voices: Meta MMS-TTS, **CC BY-NC 4.0. You may not sell the game or run ads while these voices are in it.**
 - Sound effects: FSD50K / Freesound recordings, all CC0. Full list in `audio/CREDITS.txt`.
 - Lettering: Barlow, OFL. Engine: three.js, MIT.
+
+## Install and offline play
+
+The game can be installed from the browser and then works offline (`manifest.webmanifest`, `sw.js`). After changing anything in `audio`, `data`, `img`, `lib`, `models` or `tex`, run `python3 tools/build_sw.py` so installed copies get the new files.

@@ -1,3 +1,4 @@
+import {pwa} from './pwa.js';
 // App shell: loading, quality tiers, garage scene, save data, input, main loop.
 import {view} from './view.js';
 import * as THREE from 'three';
@@ -110,4 +111,4 @@ class App{
 }
 function wrap(o){const g=new THREE.Group();g.add(o);return g}
 function names(q){const a=[];q.updateWorldMatrix(true,true);q.traverse(o=>{if(o.isMesh){const n=o.geometry.attributes.position.count,k=/cloth|shirt/.test(o.material.name)?1:0;for(let i=0;i<n;i++)a.push(k)}});return a}
-const app=new App();if(app.dev.debug!=null)window.app=app;app.boot().catch(e=>{console.error(e);app.ui.fail(e)});
+const app=new App();pwa(app);if(app.dev.debug!=null)window.app=app;app.boot().catch(e=>{console.error(e);app.ui.fail(e)});
